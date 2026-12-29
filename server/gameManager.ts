@@ -118,11 +118,11 @@ function sanitizeName(raw: string): string {
   return cleaned || 'Player';
 }
 
-function sanitizeAvatar(raw: string | undefined, fallbackIndex: number): AvatarId {
-  if (raw && (ALLOWED_AVATARS as string[]).includes(raw)) {
-    return raw as AvatarId;
+function sanitizeAvatar(raw: string | undefined): AvatarId {
+  if (typeof raw === 'string' && raw.trim().length > 0) {
+    return raw.trim().slice(0, 500000) as AvatarId;
   }
-  return ALLOWED_AVATARS[fallbackIndex % ALLOWED_AVATARS.length];
+  return 'player';
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -240,7 +240,7 @@ export class GameManager {
       id: playerId,
       token,
       name: sanitizeName(playerName),
-      avatarId: sanitizeAvatar(avatarId, 0),
+      avatarId: sanitizeAvatar(avatarId),
       score: 0,
       correctCount: 0,
       totalSegmentSum: 0,
@@ -314,7 +314,7 @@ export class GameManager {
       id: playerId,
       token,
       name: sanitizeName(playerName),
-      avatarId: sanitizeAvatar(avatarId, room.players.size),
+      avatarId: sanitizeAvatar(avatarId),
       score: 0,
       correctCount: 0,
       totalSegmentSum: 0,
@@ -409,7 +409,7 @@ export class GameManager {
       player.name = sanitizeName(patch.name);
     }
     if (typeof patch.avatarId === 'string') {
-      player.avatarId = sanitizeAvatar(patch.avatarId, 0);
+      player.avatarId = sanitizeAvatar(patch.avatarId);
     }
     if (typeof patch.isSpectator === 'boolean' && room.phase === 'LOBBY') {
       if (patch.isSpectator && room.settings.allowSpectators) {

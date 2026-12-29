@@ -19,7 +19,7 @@ const isProd = process.env.NODE_ENV === 'production';
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '10mb' }));
 
 // Track WebSocket connections per room
 interface SocketSession {

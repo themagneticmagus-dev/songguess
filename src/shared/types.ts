@@ -4,15 +4,7 @@ export type AnswerMode = 'type' | 'multiple-choice';
 
 export type SongSourceType = 'youtube' | 'audio' | 'pack';
 
-export type AvatarId =
-  | 'dj_cat'
-  | 'synth_fox'
-  | 'vinyl_owl'
-  | 'bass_bear'
-  | 'mono_lime'
-  | 'mono_coral'
-  | 'mono_cyan'
-  | 'mono_amber';
+export type AvatarId = string;
 
 export interface TrackItem {
   id: string;
