@@ -550,12 +550,18 @@ async function boot() {
     });
   }
 
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`NeedleDrop server listening on http://localhost:${PORT}`);
+  if (!process.env.VERCEL) {
+    server.listen(PORT, '0.0.0.0', () => {
+      console.log(`SongGuess server listening on http://localhost:${PORT}`);
+    });
+  }
+}
+
+if (!process.env.VERCEL) {
+  boot().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
   });
 }
 
-boot().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+export default app;
